@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07080b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NEXUS AI">
+<link rel="manifest" href="manifest.json">
+<title>NEXUS AI</title>
+<style>
+:root{color-scheme:dark;--bg:#07080b;--panel:rgba(255,255,255,.075);--panel2:rgba(255,255,255,.045);--line:rgba(255,255,255,.11);--muted:#9295a0;--white:#f5f6f8;--shadow:0 18px 55px rgba(0,0,0,.32)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% -10%,rgba(130,140,165,.16),transparent 38%),radial-gradient(ellipse at 100% 30%,rgba(95,105,125,.09),transparent 35%),var(--bg);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 16px calc(105px + env(safe-area-inset-bottom));letter-spacing:-.02em}
+button,input,textarea{font:inherit}button{color:inherit}.app{max-width:760px;margin:0 auto}.top{display:flex;align-items:center;justify-content:space-between;padding:18px 2px 22px}.brand{font-size:13px;font-weight:750;letter-spacing:.22em}.brand span{color:#aeb2bc}.status{font-size:11px;color:#aeb2bc;border:1px solid var(--line);background:rgba(255,255,255,.04);padding:7px 10px;border-radius:99px;display:flex;align-items:center;gap:7px}.dot{width:6px;height:6px;border-radius:50%;background:#c9ccd3;box-shadow:0 0 10px #fff}
+.hello{margin:4px 2px 20px}.eyebrow{font-size:11px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}.hello h1{font-size:32px;line-height:1.05;letter-spacing:-.055em;margin:8px 0 5px;font-weight:650}.sub{color:var(--muted);font-size:13px}
+.clock-card{position:relative;overflow:hidden;padding:22px;border-radius:27px;background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.045));border:1px solid rgba(255,255,255,.16);box-shadow:var(--shadow);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);margin-bottom:13px}.clock-card:after{content:"";position:absolute;width:220px;height:220px;right:-90px;top:-130px;border-radius:50%;background:rgba(255,255,255,.09);filter:blur(3px)}.time{font-size:clamp(54px,16vw,76px);letter-spacing:-.075em;font-weight:550;line-height:1;font-variant-numeric:tabular-nums}.clock-meta{display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:#b5b8c0;font-size:12px}.clock-meta strong{color:#f5f6f8;font-weight:550}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{border:1px solid var(--line);background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.035));border-radius:23px;padding:17px;box-shadow:0 10px 35px rgba(0,0,0,.17);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);min-width:0}.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.card-label{font-size:11px;letter-spacing:.1em;color:#aeb1ba;text-transform:uppercase}.glyph{font-size:17px;color:#e5e6e9}.weather-temp{font-size:39px;letter-spacing:-.06em;font-weight:550}.weather-desc{font-size:12px;color:#c3c5cb;margin-top:1px}.weather-extra{display:flex;gap:13px;color:var(--muted);font-size:10px;margin-top:15px;flex-wrap:wrap}.weather-extra span{white-space:nowrap}.weather-location{font-size:10px;color:var(--muted);margin-top:9px}
+.metric{font-size:30px;font-weight:570;letter-spacing:-.06em}.small-muted{font-size:11px;color:var(--muted);margin-top:3px}.progress{height:5px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:13px}.progress i{display:block;height:100%;width:0;background:#f2f3f5;border-radius:9px;transition:width .3s}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:26px 3px 12px}.section-title h2{font-size:17px;margin:0;letter-spacing:-.035em;font-weight:620}.section-title button,.text-btn{background:none;border:0;color:#c5c7ce;font-size:12px;padding:6px}
+.list-card{padding:7px 15px}.task-row,.event-row{display:flex;align-items:center;gap:11px;padding:12px 1px;border-bottom:1px solid rgba(255,255,255,.07)}.task-row:last-child,.event-row:last-child{border:0}.check{width:19px;height:19px;border:1px solid rgba(255,255,255,.35);border-radius:7px;background:transparent;flex:none;display:grid;place-items:center;padding:0}.check.done{background:#e8e9ed;color:#111;border-color:#e8e9ed}.task-name{font-size:13px;flex:1;overflow-wrap:anywhere}.task-name.done{text-decoration:line-through;color:#777b85}.empty{font-size:12px;color:var(--muted);padding:12px 2px}.event-time{font-size:11px;color:#b9bbc2;min-width:45px}.event-name{font-size:13px}
+.add-row{display:flex;gap:8px;margin-top:12px}.add-row input,.note-input{width:100%;min-width:0;background:rgba(0,0,0,.2);border:1px solid var(--line);border-radius:13px;color:white;padding:12px 13px;outline:none;font-size:13px}.add-row input:focus,.note-input:focus{border-color:rgba(255,255,255,.4)}.add{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.12);border-radius:13px;padding:0 15px;font-size:18px}.note-input{min-height:86px;resize:vertical;line-height:1.5}.note-actions{display:flex;justify-content:space-between;align-items:center;margin-top:9px}.note-status{font-size:10px;color:var(--muted)}
+.ai-card{display:flex;align-items:center;gap:13px}.ai-icon{width:42px;height:42px;border-radius:15px;background:rgba(255,255,255,.11);border:1px solid var(--line);display:grid;place-items:center;font-size:19px}.ai-copy{flex:1}.ai-copy strong{font-size:13px;display:block}.ai-copy span{font-size:11px;color:var(--muted);display:block;margin-top:4px}.soon{font-size:9px;color:#c7c9cf;border:1px solid var(--line);padding:5px 7px;border-radius:99px;letter-spacing:.08em}
+footer{text-align:center;color:#676b75;font-size:9px;letter-spacing:.13em;margin:28px 0 4px}
+.nav{position:fixed;z-index:5;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 28px));display:flex;justify-content:space-around;align-items:center;padding:10px 8px;border:1px solid rgba(255,255,255,.16);border-radius:22px;background:rgba(24,25,30,.82);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);box-shadow:0 12px 40px rgba(0,0,0,.5)}.nav button{background:none;border:0;color:#8f929b;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9px;padding:2px 9px}.nav button b{font-size:19px;font-weight:400}.nav button.active{color:#fff}
+.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#e9eaed;color:#111;padding:10px 15px;border-radius:99px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}
+@media(min-width:620px){body{padding-left:28px;padding-right:28px}.hello h1{font-size:40px}.grid{gap:15px}.card{padding:20px}.clock-card{padding:27px}.wide{grid-column:span 2}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand">NEXUS <span>AI</span></div><div class="status"><i class="dot"></i><span>SYSTEM ONLINE</span></div></header>
+<section class="hello"><div class="eyebrow" id="dateLong">DEIN PERSÖNLICHES COCKPIT</div><h1 id="greeting">Guten Tag.</h1><div class="sub">Alles Wichtige. An einem Ort.</div></section>
+<section class="clock-card"><div class="time" id="clock">--:--</div><div class="clock-meta"><strong id="dateShort">Lädt …</strong><span>ELTVILLE AM RHEIN · CET</span></div></section>
+<div class="grid">
+<section class="card">
+<div class="card-head"><span class="card-label">Wetter · Jetzt</span><span class="glyph" id="weatherIcon">☁</span></div>
+<div class="weather-temp" id="temperature">--°</div><div class="weather-desc" id="weatherDesc">Wetterdaten werden geladen</div>
+<div class="weather-extra"><span id="feels">Gefühlt --°</span><span id="rain">Regen --%</span></div><div class="weather-extra"><span id="wind">Wind -- km/h</span><span id="humidity">Feuchte --%</span></div>
+<div class="weather-location">Eltville am Rhein · <span id="weatherUpdated">Open-Meteo</span></div>
+</section>
+<section class="card">
+<div class="card-head"><span class="card-label">Dein Tag</span><span class="glyph">◷</span></div>
+<div class="metric" id="taskCount">0/0</div><div class="small-muted">Aufgaben erledigt</div><div class="progress"><i id="taskProgress"></i></div>
+<div class="small-muted" style="margin-top:12px" id="taskHint">Dein Tag beginnt mit einem Plan.</div>
+</section>
+<section class="card wide">
+<div class="card-head"><span class="card-label">Tagesplanung</span><span class="glyph">▦</span></div>
+<div id="eventList"><div class="empty">Noch keine Termine eingetragen.</div></div>
+<div class="add-row"><input id="eventInput" placeholder="Neuen Termin hinzufügen" maxlength="70"><input id="eventTime" type="time" value="12:00" style="max-width:105px"><button class="add" id="addEvent" aria-label="Termin hinzufügen">+</button></div>
+</section>
+<section class="card wide">
+<div class="card-head"><span class="card-label">Aufgaben</span><span class="glyph">✓</span></div>
+<div class="list-card" id="taskList"><div class="empty">Noch keine Aufgaben. Füge deine erste hinzu.</div></div>
+<div class="add-row"><input id="taskInput" placeholder="Was möchtest du erledigen?" maxlength="90"><button class="add" id="addTask" aria-label="Aufgabe hinzufügen">+</button></div>
+</section>
+<section class="card wide">
+<div class="card-head"><span class="card-label">Schnellnotiz</span><span class="glyph">✎</span></div>
+<textarea class="note-input" id="note" placeholder="Gedanken, Ideen oder etwas, das du nicht vergessen möchtest …"></textarea>
+<div class="note-actions"><span class="note-status" id="noteStatus">Wird lokal auf diesem Gerät gespeichert.</span><button class="text-btn" id="clearNote">Leeren</button></div>
+</section>
+<section class="card wide ai-card">
+<div class="ai-icon">✧</div><div class="ai-copy"><strong>NEXUS Intelligence</strong><span>Dein KI-Assistent bekommt hier seinen Platz.</span></div><span class="soon">COMING SOON</span>
+</section>
+</div>
+<footer>NEXUS AI · PERSONAL CONTROL CENTER · V0.1</footer>
+</div>
+<nav class="nav" aria-label="Hauptnavigation">
+<button class="active" data-target="top"><b>⌂</b>Home</button><button data-target="planning"><b>▦</b>Kalender</button><button data-target="tasks"><b>✓</b>Tasks</button><button data-target="assistant"><b>✧</b>KI</button><button data-target="notes"><b>⋯</b>Mehr</button>
+</nav>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const todayKey=()=>new Date().toISOString().slice(0,10);
+function updateClock(){const d=new Date();$('clock').textContent=d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});$('dateLong').textContent=d.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'}).toUpperCase();$('dateShort').textContent=d.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});const h=d.getHours();$('greeting').textContent=h<11?'Guten Morgen.':h<18?'Guten Tag.':'Guten Abend.'}
+updateClock();setInterval(updateClock,1000);
+const storage={get(k,f){try{return JSON.parse(localStorage.getItem('nexus_'+k))??f}catch{return f}},set(k,v){localStorage.setItem('nexus_'+k,JSON.stringify(v))}};
+let tasks=storage.get('tasks',[]),events=storage.get('events',[]);
+function toast(s){const t=$('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1700)}
+function renderTasks(){const el=$('taskList');el.innerHTML='';if(!tasks.length)el.innerHTML='<div class="empty">Noch keine Aufgaben. Füge deine erste hinzu.</div>';tasks.forEach((t,i)=>{const row=document.createElement('div');row.className='task-row';const b=document.createElement('button');b.className='check'+(t.done?' done':'');b.textContent=t.done?'✓':'';b.onclick=()=>{tasks[i].done=!tasks[i].done;storage.set('tasks',tasks);renderTasks()};const name=document.createElement('span');name.className='task-name'+(t.done?' done':'');name.textContent=t.name;const del=document.createElement('button');del.className='text-btn';del.textContent='×';del.setAttribute('aria-label','Aufgabe löschen');del.onclick=()=>{tasks.splice(i,1);storage.set('tasks',tasks);renderTasks()};row.append(b,name,del);el.append(row)});const done=tasks.filter(t=>t.done).length;$('taskCount').textContent=done+'/'+tasks.length;$('taskProgress').style.width=(tasks.length?done/tasks.length*100:0)+'%';$('taskHint').textContent=tasks.length?`${tasks.length-done} noch offen · weiter so.`:'Dein Tag beginnt mit einem Plan.'}
+function addTask(){const v=$('taskInput').value.trim();if(!v)return;tasks.push({name:v,done:false});storage.set('tasks',tasks);$('taskInput').value='';renderTasks()}
+$('addTask').onclick=addTask;$('taskInput').addEventListener('keydown',e=>{if(e.key==='Enter')addTask()});
+function renderEvents(){const el=$('eventList');el.innerHTML='';if(!events.length){el.innerHTML='<div class="empty">Noch keine Termine eingetragen.</div>';return}events.slice().sort((a,b)=>a.time.localeCompare(b.time)).forEach((ev,i)=>{const row=document.createElement('div');row.className='event-row';const tm=document.createElement('span');tm.className='event-time';tm.textContent=ev.time;const nm=document.createElement('span');nm.className='event-name';nm.style.flex='1';nm.textContent=ev.name;const del=document.createElement('button');del.className='text-btn';del.textContent='×';del.onclick=()=>{events.splice(i,1);storage.set('events',events);renderEvents()};row.append(tm,nm,del);el.append(row)})}
+function addEvent(){const v=$('eventInput').value.trim();if(!v)return;events.push({name:v,time:$('eventTime').value||'12:00'});storage.set('events',events);$('eventInput').value='';renderEvents()}
+$('addEvent').onclick=addEvent;$('eventInput').addEventListener('keydown',e=>{if(e.key==='Enter')addEvent()});
+$('note').value=storage.get('note','');$('note').addEventListener('input',()=>{storage.set('note',$('note').value);$('noteStatus').textContent='Gespeichert · '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})});$('clearNote').onclick=()=>{$('note').value='';storage.set('note','');$('noteStatus').textContent='Notiz geleert'};
+renderTasks();renderEvents();
+const weatherText={0:['Klar','☀'],1:['Überwiegend klar','🌤'],2:['Teilweise bewölkt','⛅'],3:['Bedeckt','☁'],45:['Neblig','🌫'],48:['Nebel','🌫'],51:['Leichter Nieselregen','🌦'],53:['Nieselregen','🌦'],55:['Starker Nieselregen','🌧'],61:['Leichter Regen','🌦'],63:['Regen','🌧'],65:['Starker Regen','🌧'],71:['Leichter Schnee','🌨'],73:['Schneefall','🌨'],75:['Starker Schneefall','❄'],80:['Regenschauer','🌦'],81:['Regenschauer','🌧'],82:['Starke Regenschauer','🌧'],95:['Gewitter','⛈']};
+async function loadWeather(){try{const url='https://api.open-meteo.com/v1/forecast?latitude=50.035&longitude=8.12&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m&hourly=precipitation_probability&forecast_days=1&timezone=Europe%2FBerlin';const r=await fetch(url);if(!r.ok)throw Error('API');const j=await r.json(),c=j.current;const w=weatherText[c.weather_code]||['Wetterlage','☁'];$('temperature').textContent=Math.round(c.temperature_2m)+'°';$('weatherDesc').textContent=w[0];$('weatherIcon').textContent=w[1];$('feels').textContent='Gefühlt '+Math.round(c.apparent_temperature)+'°';$('humidity').textContent='Feuchte '+c.relative_humidity_2m+'%';$('wind').textContent='Wind '+Math.round(c.wind_speed_10m)+' km/h';const ix=j.hourly.time.findIndex(t=>t.slice(0,13)===c.time.slice(0,13));$('rain').textContent='Regen '+(j.hourly.precipitation_probability[Math.max(0,ix)]??'--')+'%';$('weatherUpdated').textContent='Aktualisiert '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}catch(e){$('weatherDesc').textContent='Wetter gerade nicht erreichbar';$('weatherUpdated').textContent='Verbindung prüfen'}}
+loadWeather();setInterval(loadWeather,15*60*1000);
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');const map={top:'.top',planning:'.wide:nth-of-type(3)',tasks:'.list-card',assistant:'.ai-card',notes:'.note-input'};const target=document.querySelector(map[b.dataset.target]||'.top');if(target)target.scrollIntoView({behavior:'smooth',block:'center'});if(b.dataset.target==='assistant')toast('KI-Assistent kommt in einer späteren Version.')});
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
